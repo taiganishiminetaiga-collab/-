@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMINA CLUB | 新規会員登録</title>
+<style>
+  :root {
+    --main:#5b4bdb; --main2:#8a5cf6; --accent:#ff5c8a; --ink:#1d1f2b; --sub:#6b7085; --line:#e6e8f0;
+    --bg1:#eef0ff; --bg2:#f7efff; --bg3:#e9f6ff; --blob1:#8a5cf6; --blob2:#4fc3f7; --blob3:#f48fb1;
+    --head:rgba(255,255,255,.8); --headtext:#1d1f2b;
+  }
+  body.b {
+    --main:#d32f2f; --main2:#ff7043; --accent:#ffb300; --bg1:#141a33; --bg2:#1d1636; --bg3:#2a1220;
+    --blob1:#e53935; --blob2:#3949ab; --blob3:#ff9800; --head:rgba(16,20,44,.88); --headtext:#fff;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column; color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+    overflow-x: hidden;
+  }
+  .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; transition: background .6s;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2) 50%, var(--bg3)); }
+  .bg i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; transition: background .6s; animation: float 12s ease-in-out infinite alternate; }
+  .bg i:nth-child(1) { width: 460px; height: 460px; background: var(--blob1); top: -140px; left: -120px; }
+  .bg i:nth-child(2) { width: 420px; height: 420px; background: var(--blob2); bottom: -140px; right: -100px; animation-delay: -4s; }
+  .bg i:nth-child(3) { width: 280px; height: 280px; background: var(--blob3); top: 40%; left: 52%; opacity: .3; animation-delay: -8s; }
+  @keyframes float { to { transform: translate(40px, 30px) scale(1.1); } }
+  .bg::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(120,110,220,.16) 1px, transparent 1px); background-size: 22px 22px; }
+
+  .promo { position: relative; z-index: 2; text-align: center; font-size: 12px; font-weight: 700; color: #fff; padding: 8px 10px;
+    background: linear-gradient(90deg, var(--main), var(--accent), var(--main2)); background-size: 200% 100%; animation: slide 6s linear infinite; }
+  @keyframes slide { to { background-position: 200% 0; } }
+  header { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 12px 22px; background: var(--head); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(128,128,160,.2); color: var(--headtext); transition: background .6s; }
+  .logo { display: flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: .08em; font-size: 18px; white-space: nowrap; }
+  .logo b { width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: #fff;
+    background: linear-gradient(135deg, var(--main), var(--main2)); font-size: 16px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  .search { flex: 1; max-width: 300px; font-size: 12px; padding: 9px 14px; border-radius: 999px; background: rgba(128,128,160,.15); color: inherit; opacity: .8; }
+  nav { display: flex; gap: 18px; font-size: 13px; opacity: .85; white-space: nowrap; }
+  @media (max-width: 760px) { nav { display: none; } }
+  @media (max-width: 480px) { .search { display: none; } }
+
+  main { position: relative; z-index: 1; flex: 1; display: grid; grid-template-columns: 1fr minmax(0, 440px) 1fr; gap: 26px; align-items: center; padding: 30px 18px; max-width: 1240px; width: 100%; margin: 0 auto; }
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .side.l { align-items: flex-end; } .side.r { align-items: flex-start; }
+  .strip { display: none; }
+  @media (max-width: 1020px) {
+    main { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .strip { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; }
+    .strip .coupon { scroll-snap-align: start; flex: 0 0 auto; }
+  }
+
+  /* クーポン */
+  .coupon { position: relative; width: 250px; display: flex; background: #fff; border-radius: 14px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 10px 28px rgba(60,50,140,.22); transition: transform .2s, box-shadow .2s; text-align: left; }
+  .coupon:hover { transform: translateY(-3px) rotate(-.6deg); box-shadow: 0 16px 34px rgba(60,50,140,.3); }
+  .coupon .amt { width: 96px; padding: 14px 8px; color: #fff; text-align: center; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .coupon .amt b { font-size: 24px; line-height: 1.1; font-weight: 800; }
+  .coupon .amt small { font-size: 10px; opacity: .9; margin-top: 2px; }
+  .coupon .amt::after { content: ""; position: absolute; right: -6px; top: 0; bottom: 0; width: 12px;
+    background: radial-gradient(circle at center, #f4f1ff 4px, transparent 4.5px) 0 0 / 12px 12px repeat-y; }
+  .coupon .body { flex: 1; padding: 12px 12px 12px 16px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+  .coupon .body strong { font-size: 13px; color: var(--ink); }
+  .coupon .body span { font-size: 10.5px; color: var(--sub); }
+  .coupon .use { margin-top: 5px; align-self: flex-start; font-size: 11px; font-weight: 800; color: #fff; background: var(--ink); padding: 5px 12px; border-radius: 999px; border: 0; }
+  .c1 .amt { background: linear-gradient(135deg, #5b4bdb, #8a5cf6); }
+  .c2 .amt { background: linear-gradient(135deg, #ff5c8a, #ff8a65); }
+  .c3 .amt { background: linear-gradient(135deg, #00acc1, #26c6da); }
+  .c4 .amt { background: linear-gradient(135deg, #43a047, #9ccc65); }
+  .c5 .amt { background: linear-gradient(135deg, #fb8c00, #ffca28); }
+  .c6 .amt { background: linear-gradient(135deg, #3949ab, #5c6bc0); }
+  .badge-new { position: absolute; top: 6px; right: 8px; font-size: 9px; font-weight: 800; color: #fff; background: #e53935; padding: 2px 6px; border-radius: 999px; }
+
+  /* カード */
+  .card { background: rgba(255,255,255,.94); border: 1px solid #fff; border-radius: 22px; padding: 34px 28px 30px; text-align: center;
+    box-shadow: 0 24px 70px rgba(30,20,100,.28), 0 2px 6px rgba(0,0,0,.05); }
+  .tag { display: inline-block; font-size: 11px; letter-spacing: .12em; color: var(--main); background: rgba(128,100,255,.12); padding: 5px 12px; border-radius: 999px; font-weight: 800; margin-bottom: 14px; }
+  h1 { font-size: 22px; margin: 0 0 8px; line-height: 1.45; }
+  p.lead { font-size: 13.5px; color: var(--sub); margin: 0 0 22px; line-height: 1.7; }
+  .step { display: none; } .step.active { display: block; animation: pop .45s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+  .progress { display: flex; gap: 6px; margin-bottom: 22px; }
+  .progress span { flex: 1; height: 5px; border-radius: 5px; background: var(--line); overflow: hidden; position: relative; }
+  .progress span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--main), var(--main2)); transform: scaleX(0); transform-origin: left; transition: transform .5s; }
+  .progress span.on::after { transform: scaleX(1); }
+
+  button { font-family: inherit; cursor: pointer; border: none; font-weight: 800; }
+  .btn { position: relative; overflow: hidden; width: 100%; padding: 16px; border-radius: 14px; font-size: 16px; margin-top: 12px; transition: transform .12s, box-shadow .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { color: #fff; background: linear-gradient(135deg, var(--main), var(--main2)); box-shadow: 0 10px 24px rgba(91,75,219,.4); }
+  body.b .btn.primary { box-shadow: 0 10px 24px rgba(211,47,47,.4); }
+  .btn.primary::before { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-20deg); animation: shine 2.8s infinite; }
+  @keyframes shine { 60%, 100% { left: 140%; } }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn.ghost[disabled] { display: none; }
+  .btn.danger { color: #fff; background: linear-gradient(135deg, #e53935, #ff7043); box-shadow: 0 10px 24px rgba(229,57,53,.4); }
+  .btn.danger::before { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-20deg); animation: shine 2.2s infinite; }
+  .secure { margin-top: 16px; font-size: 11px; color: var(--sub); }
+
+  label { display: block; text-align: left; font-size: 12px; font-weight: 800; color: var(--sub); margin: 14px 0 6px; }
+  input, select { width: 100%; font-family: inherit; font-size: 16px; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fafbff; color: var(--ink); outline: none; transition: .2s; }
+  input:focus, select:focus { border-color: var(--main); box-shadow: 0 0 0 4px rgba(120,100,255,.15); background: #fff; }
+
+  .amount-box { background: linear-gradient(180deg, #fff7f6, #fff); border: 1px solid #ffd6d1; border-radius: 16px; padding: 18px; margin: 6px 0 14px; }
+  .amount-box small { color: var(--sub); font-size: 12px; }
+  .amount { font-size: 36px; font-weight: 800; color: #d32f2f; margin: 4px 0; }
+  .timer { font-size: 42px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .row { display: flex; gap: 10px; align-items: stretch; margin-top: 14px; }
+  .warn { flex: 1.3; text-align: left; background: #fff8e1; border: 1.5px solid #ffb300; border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 800; color: #c62828; display: flex; align-items: center; gap: 8px; animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(255,179,0,.28); } }
+  .row .help { flex: 1; background: linear-gradient(135deg, #fb8c00, #ffa726); color: #fff; border-radius: 12px; font-size: 13px; padding: 10px; box-shadow: 0 6px 16px rgba(251,140,0,.4); }
+
+  .big { font-size: 36px; font-weight: 800; line-height: 1.5; margin: 14px 0; }
+  .note { font-size: 11px; color: #9aa0b5; margin-top: 22px; line-height: 1.7; }
+
+  footer { position: relative; z-index: 2; text-align: center; font-size: 11px; color: var(--sub); padding: 16px; background: rgba(255,255,255,.7); border-top: 1px solid var(--line); }
+  footer a { margin: 0 8px; }
+
+  /* ダイアログ */
+  .overlay { position: fixed; inset: 0; z-index: 40; background: rgba(15,15,40,.5); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 20px; }
+  .overlay.show { display: flex; }
+  .dialog { background: #fff; border-radius: 18px; max-width: 340px; width: 100%; padding: 26px 22px 20px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.35); animation: pop .3s; }
+  .dialog .ico { font-size: 38px; } .dialog h2 { font-size: 17px; margin: 8px 0; }
+  .dialog p { font-size: 13px; color: var(--sub); line-height: 1.7; margin: 0 0 14px; }
+  .dialog code { font-size: 11px; color: #999; }
+  .dialog .btn { margin-top: 0; }
+
+  /* サイト切替アニメーション */
+  .curtain { position: fixed; inset: 0; z-index: 60; display: none; pointer-events: all; }
+  .curtain.run { display: flex; }
+  .curtain .bar { flex: 1; transform: translateY(-101%); background: linear-gradient(180deg, #14172c, #2a1c4a); }
+  .curtain.in .bar { animation: barIn .55s cubic-bezier(.7,0,.3,1) forwards; }
+  .curtain.out .bar { transform: none; animation: barOut .55s cubic-bezier(.7,0,.3,1) forwards; }
+  .curtain .bar:nth-child(1){animation-delay:0s!important}.curtain .bar:nth-child(2){animation-delay:.06s!important}.curtain .bar:nth-child(3){animation-delay:.12s!important}
+  .curtain .bar:nth-child(4){animation-delay:.18s!important}.curtain .bar:nth-child(5){animation-delay:.24s!important}.curtain .bar:nth-child(6){animation-delay:.3s!important}
+  @keyframes barIn { to { transform: none; } }
+  @keyframes barOut { to { transform: translateY(101%); } }
+  .curtain .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #fff; opacity: 0; transition: opacity .3s; }
+  .curtain.in .center { opacity: 1; transition-delay: .5s; } .curtain.out .center { opacity: 0; transition-delay: 0s; }
+  .spinner { width: 54px; height: 54px; border-radius: 50%; border: 5px solid rgba(255,255,255,.2); border-top-color: #fff; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loadbar { width: 200px; height: 5px; background: rgba(255,255,255,.2); border-radius: 5px; overflow: hidden; }
+  .loadbar i { display: block; height: 100%; width: 0; background: #fff; animation: load 1.7s ease-in-out forwards; }
+  @keyframes load { to { width: 100%; } }
+
+  .confetti { position: fixed; top: -30px; z-index: 30; font-size: 24px; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+
+<div class="promo" id="promo">🎁 新規会員限定｜今だけ最大 ¥3,000 OFF クーポン配布中</div>
+<header>
+  <div class="logo"><b id="logoMark">L</b><span id="logoText">LUMINA CLUB</span></div>
+  <div class="search">🔍 キーワードで検索</div>
+  <nav id="nav"><span>サービス</span><span>ご利用ガイド</span><span>よくある質問</span><span>お問い合わせ</span></nav>
+</header>
+
+<main>
+  <div class="side l" id="coupL"></div>
+
+  <div>
+    <div class="strip" id="stripTop" style="margin-bottom:14px"></div>
+    <div class="card">
+      <div class="progress"><span class="on" id="p1"></span><span id="p2"></span><span id="p3"></span></div>
+
+      <div class="step active" id="s1">
+        <div class="tag">AGE VERIFICATION</div>
+        <h1>あなたは18歳以上ですか？</h1>
+        <p class="lead">本サービスのご利用には年齢確認が必要です。<br>該当するものをお選びください。</p>
+        <button class="btn primary" id="yesBtn">はい</button>
+        <button class="btn ghost" id="noBtn">いいえ</button>
+        <div class="secure">🔒 通信は暗号化されています</div>
+      </div>
+
+      <div class="step" id="s2">
+        <div class="tag">MEMBER REGISTRATION</div>
+        <h1>会員情報の入力</h1>
+        <p class="lead">お名前とお住まいの県をご入力ください。</p>
+        <label for="name">お名前</label>
+        <input type="text" id="name" placeholder="例）山田 太郎" autocomplete="off">
+        <label for="pref">お住まいの県</label>
+        <select id="pref"><option value="">選択してください</option></select>
+        <button class="btn primary" id="regBtn">登録</button>
+      </div>
+
+      <div class="step" id="s3">
+        <div class="tag">PAYMENT REQUIRED</div>
+        <h1 id="hello">登録完了</h1>
+        <div class="amount-box">
+          <small>ご入金期限まで</small>
+          <div class="timer" id="timer">03:00</div>
+          <div class="amount">¥100,000</div>
+          <small>3分以内にご入金ください</small>
+        </div>
+        <div class="row">
+          <div class="warn"><span>⚠️</span><span>それは詐欺サイトです</span></div>
+          <button class="help" id="helpBtn">ここを押して<br>対処を</button>
+        </div>
+      </div>
+
+      <div class="step" id="s4">
+        <div class="tag">SUPPORT</div>
+        <h1>対処サポート窓口</h1>
+        <p class="lead">オペレーターへの接続に必要な<br>通話料をお支払いください。</p>
+        <div class="amount-box"><small>お電話代</small><div class="amount">¥1,000</div></div>
+        <button class="btn danger" id="payBtn">入金してください</button>
+      </div>
+
+      <div class="step" id="s5">
+        <div class="big">なんと…<br>うっそぴょーん！🐰</div>
+        <div class="big">お疲れーっ！🎉</div>
+        <p class="note">※これはドッキリ用のネタサイトです。入力内容はどこにも送信・保存されません。お金も一切かかりません。</p>
+      </div>
+    </div>
+    <div class="strip" id="stripBottom" style="margin-top:14px"></div>
+  </div>
+
+  <div class="side r" id="coupR"></div>
+</main>
+
+<footer>
+  <a>利用規約</a>|<a>プライバシーポリシー</a>|<a>特定商取引法に基づく表記</a>
+  <div style="margin-top:6px">© LUMINA CLUB（架空のサービスです）</div>
+</footer>
+
+<div class="overlay" id="ov">
+  <div class="dialog">
+    <div class="ico" id="ovIco">📡</div>
+    <h2 id="ovTitle">インターネットエラー</h2>
+    <p id="ovText">通信中にエラーが発生しました。</p>
+    <button class="btn primary" id="ovBtn">OK</button>
+  </div>
+</div>
+
+<div class="curtain" id="curtain">
+  <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+  <div class="center">
+    <div class="spinner"></div>
+    <div style="font-weight:800;letter-spacing:.1em">ページを移動しています…</div>
+    <div class="loadbar"><i></i></div>
+    <div style="font-size:11px;opacity:.7">そのままお待ちください</div>
+  </div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  // ダイアログ
+  function dialog(ico, title, text) { $('ovIco').textContent = ico; $('ovTitle').textContent = title; $('ovText').innerHTML = text; $('ov').classList.add('show'); }
+  $('ovBtn').onclick = () => $('ov').classList.remove('show');
+
+  // クーポン
+  const coupons = [
+    ['c1','¥500','OFF','初回登録クーポン','全サービス共通','NEW'],
+    ['c2','10%','OFF','会員限定セール','期間限定・先着順','HOT'],
+    ['c3','送料','無料','送料無料クーポン','¥1,000以上で利用可',''],
+    ['c4','¥1,000','OFF','お友達紹介特典','1回限り有効',''],
+    ['c5','ポイント','2倍','ポイント2倍デー','本日限定',''],
+    ['c6','¥3,000','OFF','プレミアム招待券','数量限定','NEW'],
+  ];
+  function couponEl(c) {
+    const d = document.createElement('div'); d.className = 'coupon ' + c[0];
+    d.innerHTML = `<div class="amt"><b>${c[1]}</b><small>${c[2]}</small></div>
+      <div class="body"><strong>${c[3]}</strong><span>${c[4]}</span><button class="use">クーポンを使う</button></div>` +
+      (c[5] ? `<span class="badge-new">${c[5]}</span>` : '');
+    d.onclick = () => dialog('🎟️', 'ログインしてから', 'このクーポンのご利用には<br>ログインが必要です。<br>ログインしてからご利用ください。');
+    return d;
+  }
+  coupons.slice(0,3).forEach(c => $('coupL').appendChild(couponEl(c)));
+  coupons.slice(3).forEach(c => $('coupR').appendChild(couponEl(c)));
+  coupons.slice(0,3).forEach(c => $('stripTop').appendChild(couponEl(c)));
+  coupons.slice(3).forEach(c => $('stripBottom').appendChild(couponEl(c)));
+
+  // 都道府県
+  ["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"]
+    .forEach(p => { const o = document.createElement('option'); o.value = o.textContent = p; $('pref').appendChild(o); });
+
+  const show = (n, p) => {
+    document.querySelectorAll('.step').forEach(e => e.classList.remove('active'));
+    $('s' + n).classList.add('active');
+    ['p1','p2','p3'].forEach((id, i) => $(id).classList.toggle('on', i < p));
+  };
+
+  // 1. いいえ→エラー→以後「はい」のみ
+  $('noBtn').onclick = () => { dialog('📡', 'インターネットエラー', '通信中にエラーが発生しました。<br>しばらくしてからもう一度お試しください。<br><code>ERR_INTERNET_DISCONNECTED</code>'); $('noBtn').disabled = true; };
+  $('yesBtn').onclick = () => show(2, 2);
+
+  // サイト切替アニメーション
+  async function transition(swap) {
+    const c = $('curtain');
+    c.className = 'curtain run in';
+    await sleep(2100);
+    swap();
+    c.className = 'curtain run out';
+    await sleep(1000);
+    c.className = 'curtain';
+  }
+
+  // 2. 登録 → サイトが切り替わる
+  let timerId;
+  $('regBtn').onclick = async () => {
+    const name = $('name').value.trim() || 'お客';
+    const pref = $('pref').value || 'どこか';
+    await transition(() => {
+      document.body.classList.add('b');
+      $('logoText').textContent = 'LUMINA PAY';
+      $('logoMark').textContent = '¥';
+      $('promo').textContent = '⚡ お支払い手続き中｜期限内にお手続きください';
+      $('nav').innerHTML = '<span>お支払い</span><span>取引履歴</span><span>サポート</span><span>ログイン</span>';
+      document.title = 'LUMINA PAY | お支払い手続き';
+      $('hello').textContent = pref + 'の' + name + '様、登録完了';
+      show(3, 3);
+    });
+    let sec = 180;
+    timerId = setInterval(() => {
+      sec = Math.max(0, sec - 1);
+      $('timer').textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+      if (sec === 0) clearInterval(timerId);
+    }, 1000);
+  };
+  $('helpBtn').onclick = () => { clearInterval(timerId); show(4, 3); };
+  $('payBtn').onclick = () => {
+    show(5, 3);
+    const e = ['🎉','🐰','✨','🎊','😆'];
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement('span'); s.className = 'confetti'; s.textContent = e[i % e.length];
+      s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = (2.5 + Math.random() * 2.5) + 's'; s.style.animationDelay = Math.random() * 1.2 + 's';
+      document.body.appendChild(s); setTimeout(() => s.remove(), 7000);
+    }
+  };
+</script>
+</body>
+</html>
